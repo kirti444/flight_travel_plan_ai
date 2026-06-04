@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✈️ AI Travel Planning System | Neon UI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>AI Travel</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#agents" class="nav-link">Agents</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge neon-cyan">✦ Multi-Agent AI System</div>
+            <h1 class="hero-title neon-pink">
+                <span class="glitch" data-text="AI Travel">AI Travel</span>
+                <span class="glitch-pink" data-text="Planning">Planning</span>
+            </h1>
+            <p class="hero-subtitle">Four specialized agents working together to plan your perfect trip</p>
+            <button class="btn-primary neon-glow-cyan" onclick="scrollTo('planner')">
+                <i class="fas fa-wand-magic-sparkles"></i> Start Planning
+            </button>
+        </div>
+        <div class="hero-bg">
+            <div class="neon-line neon-cyan"></div>
+            <div class="neon-line neon-pink" style="animation-delay: 2s;"></div>
+            <div class="neon-line neon-purple" style="animation-delay: 4s;"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2 class="section-title neon-cyan">Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-search"></i>
+                <h3>Smart Search</h3>
+                <p>AI-powered search for flights, hotels, and destinations</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-brain"></i>
+                <h3>LLM Powered</h3>
+                <p>Advanced language models for intelligent planning</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-database"></i>
+                <h3>Real-time Data</h3>
+                <p>Live API integration for accurate information</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure & Fast</h3>
+                <p>Enterprise-grade security with optimized performance</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Section -->
+    <section id="agents" class="agents">
+        <h2 class="section-title neon-pink">Our Agents</h2>
+        <div class="agents-grid">
+            <div class="agent-card agent-1">
+                <div class="agent-icon">✈️</div>
+                <h3>Flight Agent</h3>
+                <p>Searches and compares flights from multiple sources</p>
+                <ul class="agent-features">
+                    <li>Real-time prices</li>
+                    <li>Multiple airlines</li>
+                    <li>Flexible dates</li>
+                </ul>
+            </div>
+            <div class="agent-card agent-2">
+                <div class="agent-icon">🏨</div>
+                <h3>Hotel Agent</h3>
+                <p>Finds perfect accommodations within your budget</p>
+                <ul class="agent-features">
+                    <li>Star ratings</li>
+                    <li>Best prices</li>
+                    <li>Reviews</li>
+                </ul>
+            </div>
+            <div class="agent-card agent-3">
+                <div class="agent-icon">🗓️</div>
+                <h3>Itinerary Agent</h3>
+                <p>Creates detailed day-by-day travel schedules</p>
+                <ul class="agent-features">
+                    <li>Attractions</li>
+                    <li>Budget planning</li>
+                    <li>Local tips</li>
+                </ul>
+            </div>
+            <div class="agent-card agent-4">
+                <div class="agent-icon">🧠</div>
+                <h3>Final Agent</h3>
+                <p>Compiles everything into a perfect travel plan</p>
+                <ul class="agent-features">
+                    <li>Cost summary</li>
+                    <li>Complete guide</li>
+                    <li>Recommendations</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Planner Section -->
+    <section id="planner" class="planner">
+        <div class="planner-container">
+            <!-- Left Column - Input -->
+            <div class="planner-left">
+                <h2 class="neon-cyan">Plan Your Journey</h2>
+                
+                <div class="input-group">
+                    <label class="input-label">Describe Your Trip</label>
+                    <textarea 
+                        id="travelQuery" 
+                        class="neon-input" 
+                        placeholder="e.g., Plan a 7-day Japan trip with flights, hotels, and sightseeing under 2 lakhs"
+                        rows="5"
+                    ></textarea>
+                </div>
+
+                <!-- Quick Suggestions -->
+                <div class="quick-suggestions">
+                    <p class="suggestions-label">Quick Suggestions:</p>
+                    <div id="destinationsList" class="destinations-list"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="planBtn" class="btn-primary neon-glow-cyan" onclick="planTrip()">
+                        <i class="fas fa-magic"></i> Generate Plan
+                    </button>
+                    <button class="btn-secondary neon-glow-pink" onclick="clearForm()">
+                        <i class="fas fa-redo"></i> Clear
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Processing your travel request...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Results -->
+            <div class="planner-right">
+                <div id="resultsContainer" class="results-container" style="display: none;">
+                    <h2 class="neon-pink">Your Travel Plan</h2>
+
+                    <!-- Flights Card -->
+                    <div id="flightsCard" class="result-card">
+                        <div class="card-header">
+                            <div class="card-icon">✈️</div>
+                            <h3>Flight Information</h3>
+                        </div>
+                        <div class="card-content" id="flightsContent"></div>
+                    </div>
+
+                    <!-- Hotels Card -->
+                    <div id="hotelsCard" class="result-card">
+                        <div class="card-header">
+                            <div class="card-icon">🏨</div>
+                            <h3>Hotel Options</h3>
+                        </div>
+                        <div class="card-content" id="hotelsContent"></div>
+                    </div>
+
+                    <!-- Itinerary Card -->
+                    <div id="itineraryCard" class="result-card">
+                        <div class="card-header">
+                            <div class="card-icon">🗓️</div>
+                            <h3>Travel Itinerary</h3>
+                        </div>
+                        <div class="card-content" id="itineraryContent"></div>
+                    </div>
+
+                    <!-- Final Plan Card -->
+                    <div id="finalCard" class="result-card">
+                        <div class="card-header">
+                            <div class="card-icon">🧠</div>
+                            <h3>Final Travel Plan</h3>
+                        </div>
+                        <div class="card-content" id="finalContent"></div>
+                    </div>
+
+                    <!-- Download Button -->
+                    <button class="btn-primary neon-glow-cyan" onclick="downloadPlan()">
+                        <i class="fas fa-download"></i> Download Plan
+                    </button>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">🗺️</div>
+                    <p>Enter your travel request above to generate a custom plan</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="error-state" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p id="errorMessage"></p>
+                    <button class="btn-secondary" onclick="hideError()">Dismiss</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AI Travel Planning System</h3>
+                <p>Powered by advanced multi-agent AI</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#agents">Agents</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI Travel Planning. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
